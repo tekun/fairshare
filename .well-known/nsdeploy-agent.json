@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "fairshare_splitter",
+  "front_man": "fair_share_calculator",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

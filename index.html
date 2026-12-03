@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairShare · Split a family cost fairly</title>
+  <meta name="description" content="An open agentic website that splits one shared family cost between 2 to 8 people: equally, by income or by agreed weights.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page-ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">⚖ FairShare</a>
+      <nav aria-label="Sections">
+        <a href="#calculator">Calculator</a>
+        <a href="#assistant">Assistant</a>
+        <a id="practice-link" href="https://tekun.github.io/kitchentable/" target="_blank" rel="noopener">Practise the talk at KitchenTable ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <h1>Split a shared family cost, fairly and exactly.</h1>
+      <p class="lede">A parent's care, the rent, a family trip. Enter the cost and who shares it: split equally, in proportion to income, or by weights you agree. Amounts always add up to the cent. A calculator only: it keeps no records, moves no money and is not financial advice.</p>
+    </section>
+
+    <section id="calculator" class="wrap calc" aria-labelledby="calc-title">
+      <form id="split-form" class="panel" autocomplete="off">
+        <h2 id="calc-title">Calculator</h2>
+        <label for="total">Shared cost ($)</label>
+        <input id="total" type="number" min="0.01" step="0.01" value="1800" required>
+        <fieldset class="methods">
+          <legend>Method</legend>
+          <label><input type="radio" name="method" value="equal"> Equal</label>
+          <label><input type="radio" name="method" value="income" checked> By income</label>
+          <label><input type="radio" name="method" value="weights"> By weights</label>
+        </fieldset>
+        <div id="people"></div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="add-person">Add a person</button>
+          <button type="submit" class="btn primary">Split it</button>
+        </div>
+        <p class="form-error" id="split-error" role="alert"></p>
+      </form>
+      <section id="result" class="panel" aria-live="polite" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <div id="result-body"><p class="muted">Press “Split it”, or ask the assistant.</p></div>
+      </section>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask FairShare</h2>
+      <p>Describe the cost and who shares it; the assistant computes exact amounts and can show them in the result panel.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing here can be undone because nothing is stored or sent: the assistant only calculates.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap small">FairShare is a calculator, not financial, legal or tax advice. Agent web files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="fairshare_splitter.network.json">network</a> · <a href="bridge/agent-manifest.json">bridge</a> · Spec: Worldwide Agentic Web MVP Profile 0.3</div></footer>
+</body>
+</html>

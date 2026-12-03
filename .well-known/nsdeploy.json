@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fairshare_splitter",
+      "front_man": "fair_share_calculator",
+      "aliases": [
+        "fairshare_splitter",
+        "fair_share_calculator"
+      ],
+      "url": "fairshare_splitter"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

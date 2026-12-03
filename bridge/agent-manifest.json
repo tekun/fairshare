@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "fairshare_splitter"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

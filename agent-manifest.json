@@ -1,0 +1,79 @@
+{
+  "brand": "FairShare",
+  "networks": [
+    {
+      "name": "fairshare_splitter",
+      "front_man": "fair_share_calculator",
+      "hocon": "./fairshare_splitter.network.json",
+      "description": "Split a shared family cost, such as a parent's care, rent or a trip, between 2 to 8 people: equally, by income or by agreed weights, with exact amounts.",
+      "tags": [
+        "agentified-website",
+        "family-finance",
+        "calculator"
+      ],
+      "sample_queries": [
+        "Split $1,800 a month between two siblings who earn $6,000 and $3,000.",
+        "Show an equal split of a $2,400 family trip for four people on the page.",
+        "What split methods do you offer?",
+        "Can you transfer the money to my sister?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Shares the split_costs calculator with other agent sites through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fairshare_splitter",
+    "front_man": "fair_share_calculator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#115e59"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fairshare_splitter",
+        "front_man": "fair_share_calculator",
+        "aliases": [
+          "fairshare_splitter",
+          "fair_share_calculator"
+        ],
+        "url": "fairshare_splitter"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_calculator_state",
+      "split_costs",
+      "show_split"
+    ]
+  }
+}
